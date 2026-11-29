@@ -1,4 +1,5 @@
 .git/
 dot-config/tmux/plugins/tpm/
-
+Configs/vscode_linux/
+Configs/vscode_macos
 node_modules/
