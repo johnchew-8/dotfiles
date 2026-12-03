@@ -191,5 +191,8 @@
   "workbench.iconTheme": "vscode-icons",
   "vsicons.dontShowNewVersionMessage": true,
   // vscode-office
-  "vscode-office.enableTelemetry": false
+  "vscode-office.enableTelemetry": false,
+  // Experimental editor
+  "editor.textMateWebAssembly": true,
+  "editor.experimentalGpuAcceleration": "editorView"
 }
