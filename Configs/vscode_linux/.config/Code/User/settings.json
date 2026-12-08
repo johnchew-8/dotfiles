@@ -193,6 +193,5 @@
   // vscode-office
   "vscode-office.enableTelemetry": false,
   // Experimental editor
-  "editor.textMateWebAssembly": true,
-  "editor.experimentalGpuAcceleration": "editorView"
+  "editor.textMateWebAssembly": true
 }
