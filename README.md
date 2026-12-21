@@ -68,6 +68,18 @@ Layout: `Configs/<group>/.config/<app>/` for XDG apps, `Configs/<group>/` for ho
 
 Git is configured to use `delta` as its pager. It is installed via the Brewfile (`make deps`); the brew binary wins on `PATH`.
 
+### mise (language runtimes)
+
+Language runtimes are managed by [mise](https://mise.jdx.dev), not Homebrew. Versions live in [`Configs/mise/.config/mise/config.toml`](Configs/mise/.config/mise/config.toml) as prefixes (for example `node = "26"`), so `mise upgrade` never crosses a major version without a config change. Global CLI tools (uv, pixi, go-task, nx, azure-cli, cargo-cache) stay in the Brewfile.
+
+```fish
+mise install                  # install the configured versions
+brew outdated; mise outdated  # check both sources
+brew upgrade && mise upgrade  # upgrade both sources
+```
+
+`brew vulns` will not cover mise-managed runtimes.
+
 ### Global gitignore
 
 A global ignore for OS/editor cruft ships at `Configs/git/.config/git/ignore`. `make deploy` symlinks it to `~/.config/git/ignore`, which Git reads automatically ([XDG default](https://docs.github.com/en/get-started/git-basics/ignoring-files#configuring-ignored-files-for-all-repositories-on-your-computer)).
@@ -79,7 +91,7 @@ curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fi
 fisher update   # installs plugins from tracked fish_plugins
 ```
 
-Plugins tracked in [`fish_plugins`](Configs/fish/.config/fish/fish_plugins): [fzf.fish](https://github.com/PatrickF1/fzf.fish), [nvm.fish](https://github.com/jorgebucaran/nvm.fish)
+Plugins tracked in [`fish_plugins`](Configs/fish/.config/fish/fish_plugins): [fzf.fish](https://github.com/PatrickF1/fzf.fish)
 
 ### Fish (secrets):
 

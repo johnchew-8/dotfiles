@@ -20,10 +20,7 @@ brew "go-task"
 # Extras
 brew "tree-sitter"
 brew "cargo-cache"
-brew "go"
-brew "rust"
 brew "uv"
-brew "pnpm"
 brew "pixi"
 brew "mise"
 

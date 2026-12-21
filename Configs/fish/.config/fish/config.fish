@@ -22,7 +22,6 @@ fish_add_path --global --move \
   "$PNPM_HOME/bin"
 
 # Homebrew shell environment sourced after local toolchain paths
-# so brew-managed binaries win during consolidation.
 for brew_prefix in /home/linuxbrew/.linuxbrew /opt/homebrew /usr/local
     if test -x $brew_prefix/bin/brew
         $brew_prefix/bin/brew shellenv fish | source
@@ -30,10 +29,13 @@ for brew_prefix in /home/linuxbrew/.linuxbrew /opt/homebrew /usr/local
     end
 end
 
-# Interactive shells activate mise via brew's vendor_conf.d script;
-# non-interactive shells get shims.
-if type -q mise; and not status is-interactive
-    mise activate fish --shims | source
+# Put mise-managed runtimes before brew runtimes
+if type -q mise
+    if status is-interactive
+        mise activate fish | source
+    else
+        mise activate fish --shims | source
+    end
 end
 
 if status is-interactive
