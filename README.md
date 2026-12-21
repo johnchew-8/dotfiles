@@ -16,7 +16,7 @@ make deps
 >[!WARNING]
 > For Linux, make deps will fail if VS Code is not installed first to then be able to install the extensions.
 
-`make deps` locates `brew` across the standard prefixes (`/opt/homebrew`, `/usr/local`, `/home/linuxbrew/.linuxbrew`) and runs `brew bundle install`. It is idempotent - safe to re-run on existing machines, anything already installed is skipped. Brewfiles list the minimum set - nothing is uninstalled.
+`make deps` locates `brew` across the standard prefixes (`/opt/homebrew`, `/usr/local`, `/home/linuxbrew/.linuxbrew`), runs `brew bundle install`, then `mise install` for the language runtimes. It is idempotent - safe to re-run on existing machines, anything already installed is skipped. Brewfiles list the minimum set - nothing is uninstalled.
 
 > Linux: Homebrew's installer requires a `sudo` password with `build-essential`, `curl` and `git` preinstalled. Not supported on Alpine/musl.
 
@@ -70,10 +70,9 @@ Git is configured to use `delta` as its pager. It is installed via the Brewfile 
 
 ### mise (language runtimes)
 
-Language runtimes are managed by [mise](https://mise.jdx.dev), not Homebrew. Versions live in [`Configs/mise/.config/mise/config.toml`](Configs/mise/.config/mise/config.toml) as prefixes (for example `node = "26"`), so `mise upgrade` never crosses a major version without a config change. Global CLI tools (uv, pixi, go-task, nx, azure-cli, cargo-cache) stay in the Brewfile.
+Language runtimes are managed by [mise](https://mise.jdx.dev), not Homebrew, and installed by `make deps`. Versions live in [`Configs/mise/.config/mise/config.toml`](Configs/mise/.config/mise/config.toml) as prefixes (for example `node = "26"`), so `mise upgrade` never crosses a major version without a config change. Global CLI tools (uv, pixi, go-task, ...) stay in the Brewfile.
 
 ```fish
-mise install                  # install the configured versions
 brew outdated; mise outdated  # check both sources
 brew upgrade && mise upgrade  # upgrade both sources
 ```

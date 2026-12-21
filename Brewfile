@@ -27,7 +27,7 @@ brew "mise"
 # Casks
 cask "font-caskaydia-cove-nerd-font"
 
-# VS Code extensions (needs `code` on PATH, see README)
+# VS Code extensions (needs `code` on PATH)
 # Existing ones are reinstalled at the latest version, keeping their settings; VS Code auto-update still works.
 # Extensions installed from inside VS Code are not added here: add them manually.
 vscode "aaron-bond.better-comments"
