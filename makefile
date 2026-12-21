@@ -8,7 +8,7 @@ help:
 	@echo "  tuckr add \*         Deploy all groups"
 	@echo "  tuckr rm \*          Remove all symlinks"
 	@echo "  tuckr status         Show status"
-	@echo "  make deps            Install Homebrew packages (Brewfile, + Brewfile.macos on macOS)"
+	@echo "  make deps            Install Homebrew packages (Brewfile, + Brewfile.macos on macOS), then mise tools"
 	@echo "  make deploy          Deploy default profile"
 	@echo "  make restow          Redeploy default profile"
 	@echo "  make bootstrap       deps then deploy (fresh machine)"
@@ -23,6 +23,8 @@ deps:
 	    if [ "$$(uname -s)" = Darwin ]; then \
 	      "$$p/bin/brew" bundle install --file Brewfile.macos || exit $$?; \
 	    fi; \
+	    MISE_GLOBAL_CONFIG_FILE="$(CURDIR)/Configs/mise/.config/mise/config.toml" \
+	      "$$p/bin/mise" install || exit $$?; \
 	    exit 0; \
 	  fi; \
 	done; \

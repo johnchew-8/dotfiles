@@ -3,7 +3,21 @@ java = "temurin-25"
 maven = "3.9"
 google-java-format = "latest"
 jbang = "latest"
+go = "1.27"
+rust = "1.100"
+node = "26"
+pnpm = "12"
 
 [settings]
 # Tells mise to use and read tool version files in project for that language.
-idiomatic_version_file_enable_tools = ["java"]
+idiomatic_version_file_enable_tools = ["java", "node"]
+# Read .nvmrc / .node-version, but leave package.json to the package manager.
+idiomatic_version_file_disable_files = ["node:package.json"]
+
+[settings.go]
+# Keep `go install` binaries in ~/go/bin so they survive Go upgrades.
+set_gobin = false
+
+[settings.rust]
+rustup_home = "~/.rustup"
+cargo_home = "~/.cargo"

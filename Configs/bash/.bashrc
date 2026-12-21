@@ -16,7 +16,7 @@ fi
 
 for p in /opt/homebrew /usr/local /home/linuxbrew/.linuxbrew; do
     if [ -x "$p/bin/brew" ]; then
-        eval "$("$p/bin/brew shellenv")"
+        eval "$("$p/bin/brew" shellenv)"
         break
     fi
 done
@@ -114,7 +114,7 @@ if [ -x /usr/bin/dircolors ]; then
     eval "$(dircolors -b ~/.dircolors)"
   else
     eval "$(dircolors -b)"
-  fi  
+  fi
 
   alias ls='ls --color=auto'
     #alias dir='dir --color=auto'
@@ -157,9 +157,8 @@ if ! shopt -oq posix; then
   fi
 fi
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# mise: language runtimes (see Configs/mise/.config/mise/config.toml)
+command -v mise >/dev/null && eval "$(mise activate bash)"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
